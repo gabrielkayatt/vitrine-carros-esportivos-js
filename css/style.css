@@ -1,0 +1,154 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.item{
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    background-color: var(--background);
+}
+.item.active{
+    display: block;
+}
+.item .titulo{
+    /* clamp() = tamanho mínimo, preferencial, máximo */
+    font-size: clamp(1.5rem, 8vw, 5rem);
+    color: #FFF;
+    font-family: 'Lobster Two', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    text-align: left;
+    position: absolute;
+    top: 20%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    text-shadow: 4px 4px 10px #000;
+    display: inline-block;
+}
+.item .texto{
+    font-size:  clamp(1.5rem, 2vw, 2rem);
+    color: #FFF;
+    width: 300px;
+    position: absolute;
+    right: 5%;
+    top: 70%;
+    text-align: right;
+    z-index: 5;
+}
+.item .logo{
+    width: 10%;
+    position: absolute;
+    top: 15%;
+    right: 5%;
+    z-index: 3;
+}
+.item .carro{
+    width: 60%;
+    z-index: 2;
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+}
+.item .link{
+    width: 150px;
+    height: 50px;
+    display: block;
+    position: absolute;
+    left: 20%;
+    top: 80%;
+    background-color: rgba(255, 255, 255, 0.3);
+    text-align: center;
+    line-height: 50px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 2px 2px 4px #333;
+    color: #333;
+    z-index: 6;
+}
+#prev, #next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: x-large;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.5s ease;
+    z-index: 4;
+}
+#prev{
+    left: 30px;
+}
+#next{
+    right: 30px;
+}
+#prev:hover, 
+#next:hover{
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+}
+#prev:hover{
+    left: 20px;
+}
+#next:hover{
+    right: 20px;
+}
+
+@keyframes deslizaTitulo{
+    from { top: 100%; opacity: 0; }
+}
+
+.item.active .titulo{
+    animation: deslizaTitulo 0.5s ease-in-out;
+}
+
+
+
+@keyframes deslizaLogo{
+    from { top: -50%; opacity: 0; }
+}
+
+.item.active .logo{
+    animation: deslizaLogo 1s ease-in-out;
+}
+
+
+
+
+@keyframes deslizaTexto{
+    from { opacity: 0; }
+}
+
+.item.active .texto{
+    animation: deslizaTexto 2s ease-in-out;
+}
+
+
+
+
+@keyframes deslizaLink{
+    from { left: -50%; opacity: 0; }
+}
+
+.item.active .link{
+    animation: deslizaLink 2s ease-in-out;
+}
+
+
+
+
+@keyframes deslizaCarro{
+    from { left: 100%; opacity: 0; }
+}
+
+.item.active .carro{
+    animation: deslizaCarro 0.5s ease-in-out;
+}
